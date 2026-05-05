@@ -53,7 +53,6 @@ public final class OnnxRuntime {
 	private OnnxRuntime() {
 		var arena = Arena.ofAuto();
 		ret = arena.allocate(C_POINTER);
-		//  const OrtApi* ortPtr = OrtGetApiBase()->GetApi((uint32_t)apiVersion);
 		var apiBase = OrtApiBase.reinterpret(OrtGetApiBase(), arena, null);
 		runtimeAddress = OrtApi.reinterpret(OrtApiBase.GetApi.invoke(OrtApiBase.GetApi(apiBase), ORT_API_VERSION()), arena, null);
 		envAddress = retAddr(OrtApi.CreateEnv.invoke(OrtApi.CreateEnv(runtimeAddress), ORT_LOGGING_LEVEL_VERBOSE(), arena.allocateFrom(LOG_ID), ret));
